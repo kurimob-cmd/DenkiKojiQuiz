@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二種電気工事士 学科試験 過去問クイズ電卓付き過去問演習</title>
+<meta name="description" content="第二種電気工事士 学科試験の過去問を無料で解けるクイズアプリ。電気技術者試験センター公開の令和7年度上期・令和6年度下期の一般問題から図版なしで解ける36問を厳選。全問解説付き・出典明記、計算問題用の電卓付き、忘却曲線で復習。ブラウザだけ・登録不要。">
+<link rel="canonical" href="https://kurimob-cmd.github.io/DenkiKojiQuiz/">
+<meta property="og:title" content="第二種電気工事士 学科試験 過去問クイズ">
+<meta property="og:description" content="公式公開過去問36問・全問解説付き・電卓付き。ブラウザだけ・登録不要・無料で学科試験対策。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kurimob-cmd.github.io/DenkiKojiQuiz/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"第二種電気工事士 学科試験 過去問クイズ","url":"https://kurimob-cmd.github.io/DenkiKojiQuiz/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"第二種電気工事士学科試験の公式公開過去問36問を解説付き・電卓付きで無料演習できるクイズアプリ。"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"第二種電気工事士の過去問は無料で解けますか？","acceptedAnswer":{"@type":"Answer","text":"はい。このページでは電気技術者試験センターが公開した学科試験の過去問36問を、登録不要・無料で解けます。全問に解説と出典が付いています。"}},
+{"@type":"Question","name":"計算問題の練習もできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。抵抗・電圧降下・許容電流などの計算問題を含み、画面右下の電卓（四則演算＋括弧）を使いながら解けます。ただし本試験では電卓は使用できないため、最終的には手計算でも解けるようにするのがおすすめです。"}},
+{"@type":"Question","name":"配線図問題は含まれていますか？","acceptedAnswer":{"@type":"Answer","text":"含まれていません。図版や写真が必要な問題は除き、文章と計算で成立する一般問題だけを収録しています。配線図問題は公式の問題冊子で確認してください。"}}
+]}]}
+</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#eef2f7;color:#1c2733;display:flex;flex-direction:column;align-items:center;padding:14px 8px 90px;min-height:100dvh}
+h1{font-size:22px;margin:4px 0 2px;text-align:center}
+.sub{font-size:13px;color:#3d5064;margin-bottom:12px;text-align:center;line-height:1.6}
+.panel{background:#fff;border-radius:14px;padding:16px;width:min(96vw,640px);box-shadow:0 4px 18px #0001}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;margin-bottom:10px}
+.tag{background:#e3ecf7;color:#1d4066;border-radius:999px;padding:3px 10px;font-weight:bold}
+.tag.calc{background:#fde8e0;color:#8a3319}
+#q{font-size:17px;line-height:1.7;white-space:pre-wrap;margin:6px 0 14px}
+.choice{display:block;width:100%;text-align:left;background:#f4f7fb;color:#1c2733;border:2px solid #c9d6e4;border-radius:10px;padding:13px;margin:8px 0;font-size:16px;cursor:pointer;font-family:inherit;line-height:1.6}
+.choice.correct{background:#e2f5e6;border-color:#237a42}
+.choice.wrong{background:#fde8e0;border-color:#c0392b}
+.choice:disabled{cursor:default;color:#1c2733}
+#explain{display:none;background:#fff8e6;border:1px solid #d9bd6a;border-radius:10px;padding:12px;font-size:16px;line-height:1.7;white-space:pre-wrap;margin-top:12px}
+#source{font-size:12.5px;color:#3d5064;margin-top:10px;line-height:1.6}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+button{font-family:inherit;font-weight:bold;background:#24507e;color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-size:16px}
+button.sub2{background:#3d5064}
+select{font-size:16px;padding:11px;border-radius:10px;border:1px solid #9fb2c6;font-family:inherit;background:#fff;color:#1c2733}
+#score{font-size:14px;color:#3d5064;margin-top:10px}
+#calcBtn{position:fixed;right:16px;bottom:16px;background:#a63d21;border-radius:999px;padding:16px 22px;font-size:17px;box-shadow:0 6px 20px #0004;z-index:10}
+#calc{display:none;position:fixed;right:16px;bottom:84px;width:min(280px,92vw);background:#1c2733;border-radius:16px;padding:14px;box-shadow:0 10px 30px #0006;z-index:10}
+#calcDisp{background:#0d141c;color:#9fe8b1;font-family:monospace;font-size:22px;text-align:right;padding:12px;border-radius:8px;min-height:52px;word-break:break-all}
+#calcKeys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+#calcKeys button{background:#2c3a49;padding:14px 0;font-size:17px;border-radius:9px}
+#calcKeys button.op{background:#24507e}
+#calcKeys button.eq{background:#a63d21}
+footer{font-size:12.5px;color:#3d5064;margin-top:14px;text-align:center;line-height:1.7;padding:0 8px}
+.info{margin-top:16px;line-height:1.8;font-size:15px}
+.info h2{font-size:18px;margin:18px 0 6px}
+.info h3{font-size:16px;margin:14px 0 4px}
+.info p,.info li{margin:4px 0}
+.info ul{padding-left:1.4em;margin:4px 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+button,input,select,textarea{min-height:44px}
+a{display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid #24507e;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+.row label{align-self:center;font-size:14px;font-weight:bold;color:#3d5064}
+</style>
+</head>
+<body>
+<h1>⚡ 第二種電気工事士 過去問クイズ</h1>
+<div class="sub">学科試験対策・公式公開過去問 全36問・解説付き・忘却曲線で復習・計算問題は右下の電卓で<br>ブラウザだけ・登録不要・無料</div>
+<main class="panel">
+<div class="row" style="margin-top:0">
+<label for="cat">分野</label>
+<select id="cat">
+<option value="">全分野</option><option>基礎理論・計算</option><option>配線設計</option>
+<option>機器・材料・工具</option><option>施工方法</option><option>検査・測定</option><option>法令</option>
+</select>
+<label for="count">問題数</label>
+<select id="count"><option>10</option><option>20</option><option>30</option><option>36</option></select>
+<button id="startBtn">スタート</button>
+<button class="sub2" id="oneBtn">1問だけ</button>
+<button class="sub2" id="reviewBtn">🔁 復習</button>
+</div>
+<div id="score" aria-live="polite"></div>
+<div id="quiz" style="display:none">
+<div class="meta"><span class="tag" id="qcat"></span><span class="tag calc" id="qcalc" style="display:none">🧮 計算問題</span><span class="tag" id="qnum"></span></div>
+<div id="q"></div>
+<div id="choices" role="group" aria-label="選択肢"></div>
+<div id="explain" aria-live="polite"></div>
+<div id="source"></div>
+<div class="row"><button id="nextBtn" style="display:none">次へ →</button></div>
+</div>
+<div id="result" style="display:none" aria-live="polite"></div>
+
+<section class="info" aria-label="このアプリについて">
+<h2>第二種電気工事士 学科試験の過去問演習について</h2>
+<p>このページは、第二種電気工事士 学科試験（筆記）の過去問を無料で繰り返し解けるクイズアプリです。問題は、一般財団法人 電気技術者試験センターが公開した令和7年度上期学科試験と令和6年度下期学科試験の一般問題（問1〜30）から、配線図・写真・図記号など図版が必要な問題を除き、文章と計算で成立する36問を収録しています。各問に出典（年度・期・問番号）を明記し、答えはセンター公表の解答に基づきます。解説は当アプリ独自のもので、電気技術者試験センターとは関係ありません。</p>
+<h2>使い方</h2>
+<ul>
+<li>分野（基礎理論・計算／配線設計／機器・材料・工具／施工方法／検査・測定／法令）と問題数を選んで「スタート」。選択肢は毎回シャッフルされます。</li>
+<li>答えると正誤と解説がすぐ表示されます。計算問題は右下の電卓（四則演算＋括弧対応）で計算しながら解けます。</li>
+<li>解いた問題は忘却曲線（Leitner式）で記録され、正解すると復習間隔が1日→3日→7日→14日→30日と延び、不正解でリセットされます。「復習」ボタンから期限の来た問題だけを解き直せます。記録はこの端末のブラウザ内（localStorage）にだけ保存されます。</li>
+<li>学科試験は50問・2時間、合格の目安は60点（30問正解）以上です。まずは10問モードで弱い分野を見つけ、分野別に繰り返すのがおすすめです。</li>
+</ul>
+<h2>よくある質問（FAQ）</h2>
+<h3>過去問は無料で解けますか？</h3>
+<p>はい。登録不要・無料で、全36問に解説と出典が付いています。</p>
+<h3>配線図問題は含まれていますか？</h3>
+<p>含まれていません。本試験の問31〜50は配線図問題で、図面を見ないと解けないため、このアプリでは一般問題だけを扱います。配線図問題はセンター公式の問題冊子で確認してください。</p>
+<h3>本試験で電卓は使えますか？</h3>
+<p>使えません。学科試験では電卓・スマートフォン等の使用が禁止されています。このアプリの電卓は学習用です。試験直前は手計算で解く練習もしておきましょう。</p>
+<h3>問題文はそのままですか？</h3>
+<p>原則として公式問題の文言をそのまま使っていますが、選択肢の順序は出題ごとにシャッフルし、一部の計算問題では図に書かれていた条件を文章に書き起こしています（改変）。単位記号は「Ω」「mm²」などに表記を整えています。</p>
+</section>
+</main>
+<footer>出典：一般財団法人 電気技術者試験センター「令和7年度第二種電気工事士上期学科試験」「令和6年度第二種電気工事士下期学科試験」の問題・解答（各問に出典明記、選択肢順シャッフル等の改変あり）<br>解説は当アプリ独自のもので、電気技術者試験センターとは関係ありません · ブラウザだけ・登録不要・無料</footer>
+<div style="text-align:center;padding:2px 12px 16px"><a data-github-link="1" href="https://github.com/kurimob-cmd/DenkiKojiQuiz" target="_blank" rel="noopener" aria-label="GitHubリポジトリ（新しいタブで開く）" style="justify-content:center;min-width:44px;padding:0 10px;color:#24507e;font-size:13px;line-height:1.4;text-decoration:underline;text-underline-offset:3px">GitHub</a></div>
+
+<button id="calcBtn" aria-expanded="false" aria-controls="calc">🧮 電卓</button>
+<div id="calc" role="group" aria-label="電卓">
+<div id="calcDisp" role="status" aria-live="polite">0</div>
+<div id="calcKeys"></div>
+</div>
+<script>
+"use strict";
+/* [分野, 計算?, 問題, [選択肢4], 正解index, 解説, 出典]
+問題・正解: 電気技術者試験センター公開過去問。解説は独自。選択肢順は出題時シャッフル。 */
+const S7="出典：令和7年度上期 第二種電気工事士学科試験 問";
+const S6="出典：令和6年度下期 第二種電気工事士学科試験 問";
+const Q=[
+["基礎理論・計算",1,"直径1.6mm、長さ8mの軟銅線と電気抵抗が等しくなる長さ32mの軟銅線の直径［mm］は。ただし、軟銅線の抵抗率は同一とする。",["0.8","2.0","3.2","6.4"],2,"抵抗は長さに比例し、断面積（直径の2乗）に反比例します。長さが8m→32mで4倍になるので、抵抗を同じにするには断面積も4倍、つまり直径は2倍の3.2mmです。",S7+"2"],
+["基礎理論・計算",1,"電線の接続不良により、接続点の接触抵抗が0.2Ωとなった。この電線に10Aの電流が流れると、接続点から1時間に発生する熱量［kJ］は。ただし、接触抵抗の値は変化しないものとする。",["72","144","288","576"],0,"発熱量は I²Rt で計算します。10²×0.2×3600秒＝72,000J＝72kJです。接触抵抗が小さい場所でも、電流が大きいと発熱が火災原因になります。",S7+"3"],
+["基礎理論・計算",1,"交流回路で、電源電圧102V、抵抗の両端の電圧が90V、リアクタンスの両端の電圧が48Vであるとき、負荷の力率［％］は。",["47","69","88","96"],2,"力率は「抵抗分の電圧 ÷ 電源電圧」です。90÷102≒0.88、つまり約88％です。検算すると √(90²+48²)=102V となり、電源電圧と一致します。",S7+"4"],
+["配線設計",1,"単相2線式回路において、配線の長さは100m、負荷電流は10Aで、抵抗負荷が接続されている。配線の電圧降下を4V以内にするための電線の最小太さ（断面積）［mm²］は。ただし、電線の抵抗は次のとおりとする。\n5.5mm²：3.33Ω/km、8mm²：2.31Ω/km、14mm²：1.30Ω/km、22mm²：0.82Ω/km",["5.5","8","14","22"],2,"電圧降下は往復2線分です。降下＝2×10A×0.1km×(1km当たり抵抗)。8mm²では2×10×0.1×2.31＝4.62Vで4Vを超え、14mm²では2.6Vに収まります。よって最小は14mm²です。",S7+"6"],
+["配線設計",1,"単相3線式回路（電源103V／206V）において、電線1線当たりの抵抗が0.1Ωのとき、外側の線aと中性線bの間の電圧［V］は。ただし、a側の抵抗負荷には20A、もう一方の外側の線側の抵抗負荷には10Aが流れている。",["99","100","101","102"],1,"a線の電圧降下は20A×0.1Ω＝2V、中性線には差の10Aが流れて降下は10A×0.1Ω＝1Vです。103−2−1＝100Vになります。",S7+"7"],
+["配線設計",1,"合成樹脂製可とう電線管（PF管）による低圧屋内配線工事で、管内に断面積5.5mm²の600Vビニル絶縁電線（軟銅線）3本を収めて施設した場合、電線1本当たりの許容電流［A］は。ただし、周囲温度は30℃以下、電流減少係数は0.70とする。",["26","34","42","49"],1,"5.5mm²の基本許容電流は49Aです。管内に3本収めるので電流減少係数0.70を掛けて、49×0.70≒34Aになります。",S7+"8"],
+["配線設計",1,"定格電流100Aの過電流遮断器で保護された低圧屋内幹線から分岐して、6mの位置に過電流遮断器を施設するとき、分岐部分の電線の許容電流の最小値［A］は。",["25","35","45","55"],1,"分岐点から過電流遮断器までの距離が3mを超え8m以下の場合、分岐電線の許容電流は幹線の過電流遮断器の定格電流の35％以上が必要です。100A×0.35＝35Aです。（3m以下は任意、8m超は55％以上）",S7+"9"],
+["配線設計",0,"低圧屋内配線の分岐回路の設計で、配線用遮断器、分岐回路の電線の太さ及びコンセントの組合せとして、適切なものは。ただし、分岐点から配線用遮断器までは3m、配線用遮断器からコンセントまでは8mとし、電線の数値は分岐回路の電線（軟銅線）の太さを示す。また、コンセントは兼用コンセントではないものとする。",["配線用遮断器30A、電線2.0mm、定格電流20Aのコンセント1個","配線用遮断器20A、電線2.6mm、定格電流30Aのコンセント1個","配線用遮断器30A、電線5.5mm²、定格電流15Aのコンセント2個","配線用遮断器20A、電線2.0mm、定格電流20Aのコンセント2個"],3,"20A分岐回路は電線2.0mm以上、コンセントは20A以下が基本です。30A回路に20Aコンセントや、20A回路に30Aコンセントは不適合、30A回路に15Aコンセントも使えません。正しいのは20A遮断器＋2.0mm＋20Aコンセントの組合せです。",S7+"10"],
+["機器・材料・工具",0,"金属管工事に使用される「ねじなしボックスコネクタ」に関する記述として、誤っているものは。",["ボンド線を接続するための接地用の端子がある。","ねじなし電線管と金属製アウトレットボックスを接続するのに用いる。","ねじなし電線管との接続は止めネジを回して、ネジの頭部をねじ切らないように締め付ける。","絶縁ブッシングを取り付けて使用する。"],2,"止めネジは、頭部がねじ切れるまで締め付けることで適正な締付けと電気的接続を確保します。「ねじ切らないように」は誤りです。",S7+"11"],
+["機器・材料・工具",1,"許容電流から判断して、公称断面積1.25mm²のゴムコード（絶縁物が天然ゴムの混合物）を使用できる最も消費電力の大きな電熱器具は。ただし、電熱器具の定格電圧は100Vで、周囲温度は30℃以下とする。",["600Wの電気炊飯器","1000Wのオーブントースター","1500Wの電気湯沸器","2000Wの電気乾燥器"],1,"1.25mm²ゴムコードの許容電流は約12Aです。100Vでは約1200Wまで使えるので、選択肢の中で使える最大は1000Wです。1500W（15A）は許容電流を超えます。",S7+"12"],
+["機器・材料・工具",0,"電気工事の種類と、その工事に使用する工具との組合せで、適切なものは。",["合成樹脂管工事とリード型ねじ切り器","ライティングダクト工事と合成樹脂管用カッタ","金属管工事とパイプベンダ","金属線ぴ工事とボルトクリッパ"],2,"パイプベンダは金属管を曲げる工具で、金属管工事との組合せが適切です。リード型ねじ切り器は金属管のねじ切り用、合成樹脂管用カッタは合成樹脂管用です。",S7+"13"],
+["機器・材料・工具",1,"極数6の一般用三相かご形誘導電動機を周波数50Hzで使用するとき、最も近い回転速度［min⁻¹］は。",["500","1000","1500","3000"],1,"同期速度は 120×周波数÷極数 ＝120×50÷6＝1000min⁻¹です。実際の回転速度は滑りの分だけわずかに遅くなりますが、最も近いのは1000です。",S7+"14"],
+["機器・材料・工具",0,"組み合わせて使用する機器で、その組合せとして、明らかに誤っているものは。",["光電式自動点滅器 と 庭園灯","零相変流器 と 漏電警報器","ネオン変圧器 と メタルハライドランプ","スターデルタ始動装置 と 一般用低圧三相かご形誘導電動機"],2,"ネオン変圧器はネオン管灯用です。メタルハライドランプには専用の安定器を使うので、この組合せは誤りです。",S7+"15"],
+["施工方法",0,"単相100Vの屋内配線工事における絶縁電線相互の接続で、次のような箇所があった。a〜dのうちから適切なものを全て選んだ組合せとして、正しいものは。\na：電線の絶縁物と同等以上の絶縁効力のあるもので十分に被覆した。\nb：電線の引張強さが10％減少した。\nc：電線の電気抵抗が5％増加した。\nd：電線の電気抵抗を増加させなかった。",["aのみ","b及びc","b及びd","a、b及びd"],3,"接続部は、引張強さの減少が20％以下で、電気抵抗を増加させず、絶縁効力のあるもので十分に被覆することが条件です。a・b（10％減少）・dが適切で、抵抗が増えたcは不適切です。",S7+"19"],
+["施工方法",0,"低圧屋内配線工事（臨時配線工事の場合を除く）で、600Vビニル絶縁ビニルシースケーブルを用いたケーブル工事の施工方法として、適切なものは。",["接触防護措置を施した場所で、造営材の側面に沿って垂直に取り付け、その支持点間の距離を8mとした。","金属製遮へい層のない電話用弱電流電線と共に同一の合成樹脂管に収めた。","建物のコンクリート壁の中に直接埋設した。","丸形ケーブルを、屈曲部の内側の半径をケーブル外径の8倍にして曲げた。"],3,"ケーブルの屈曲は内側半径を外径の規定倍率以上にする必要があり、8倍は十分な大きさで適切です。支持点間8mは長すぎ、弱電流電線との同一管収納やコンクリートへの直接埋設はできません。",S7+"20"],
+["施工方法",0,"住宅の屋内に三相200Vのルームエアコンを施設した。工事方法として、適切なものは。ただし、三相電源の対地電圧は200Vで、ルームエアコン及び配線は簡易接触防護措置を施すものとする。",["定格消費電力が1.5kWのルームエアコンに供給する電路に、専用の配線用遮断器を取り付け、合成樹脂管工事で配線し、コンセントを使用してルームエアコンと接続した。","定格消費電力が1.5kWのルームエアコンに供給する電路に、専用の漏電遮断器を取り付け、合成樹脂管工事で配線し、ルームエアコンと直接接続した。","定格消費電力が2.5kWのルームエアコンに供給する電路に、専用の配線用遮断器と漏電遮断器を取り付け、ケーブル工事で配線し、ルームエアコンと直接接続した。","定格消費電力が2.5kWのルームエアコンに供給する電路に、専用の配線用遮断器を取り付け、金属管工事で配線し、コンセントを使用してルームエアコンと接続した。"],2,"対地電圧200Vの三相エアコンでは、専用回路に配線用遮断器と漏電遮断器を設け、直接接続するのが適切です。コンセント接続や漏電遮断器の省略は条件を満たしません。",S7+"21"],
+["施工方法",0,"特殊場所とその場所に施工する低圧屋内配線工事の組合せで、不適切なものは。",["プロパンガスを他の小さな容器に小分けする可燃性ガスのある場所：MIケーブルを使用したケーブル工事","石油を貯蔵する危険物の存在する場所：600Vビニル絶縁ビニルシースケーブルを防護装置に収めないで使用したケーブル工事","小麦粉をふるい分けする可燃性粉じんのある場所：硬質ポリ塩化ビニル電線管VE28を使用した合成樹脂管工事","自動車修理工場の吹き付け塗装作業を行う可燃性ガスのある場所：厚鋼電線管を使用した金属管工事"],1,"危険物のある場所では、ケーブルを防護装置に収めるなどの保護が必要です。防護なしで600Vビニル絶縁ビニルシースケーブルを使うのは不適切です。",S7+"22"],
+["施工方法",0,"三相3線式200V回路の屋内配線を金属管工事により施設した場合に、適切なものは。",["太さ2.0mmの600Vビニル絶縁電線3本を同一管内に収めるのに、太さ19mmの薄鋼電線管を用いた。","太さ31mmの薄鋼電線管の曲げ半径（内側）を管の内径の5倍にして曲げた。","電線に屋外用ビニル絶縁電線を使用した。","長さ6mの金属管を乾燥した場所に施設したので、管に施すD種接地工事を省略した。"],0,"2.0mm電線3本は19mm薄鋼電線管に収めることができます。金属管の曲げ半径は内径の6倍以上が必要で5倍は不足、屋外用電線は屋内配線に使えず、6mの金属管のD種接地は省略できません。",S7+"23"],
+["検査・測定",0,"アナログ式回路計（電池内蔵）の回路抵抗測定に関する記述として、誤っているものは。",["回路計の電池が有効であることを確認する。","抵抗測定レンジに切り換える。被測定物の概略値が想定される場合は、測定レンジの倍率を適正なものにする。","赤と黒の測定端子（テストリード）を開放し、指針が0になるよう調整する。","被測定物に、赤と黒の測定端子（テストリード）を接続し、その時の指示値を読む。なお、測定レンジに倍率表示がある場合は、読んだ指示値に倍率を乗じて測定値とする。"],2,"抵抗測定の零点調整は、テストリード同士を短絡（接触）させて指針を0Ωに合わせます。開放して調整するのは誤りです。",S7+"24"],
+["検査・測定",0,"接地抵抗計（電池式）に関する記述として、誤っているものは。",["接地抵抗測定の前には、接地抵抗計の電池が有効であることを確認する。","接地抵抗測定の前には、端子間を開放して測定し、指示計の零点の調整をする。","接地抵抗測定の前には、接地極の地電圧が許容値以下であることを確認する。","接地抵抗測定の前には、補助極を適正な位置に配置することが必要である。"],1,"零点調整は端子間を短絡して行います。「開放して測定し零点調整」は誤りです。地電圧の確認や補助極の配置は必要な手順です。",S7+"26"],
+["法令",0,"「電気工事士法」に関する記述として、誤っているものは。",["「一般用電気工作物等」とは、一般用電気工作物及び小規模事業用電気工作物をいう。","電気工事士は、一般用電気工作物等に係る電気工事の作業に従事するときは経済産業省令で定める技術基準に適合するようにその作業をしなければならない。","電気工事士は、作業に従事するときは、電気工事士免状を事務所に保管していなければならない。","都道府県知事は、電気工事士に対し、電気工事の業務に関して報告をさせることができる。"],2,"免状は作業に従事するときに携帯しなければなりません。事務所に保管しておく、という記述は誤りです。",S7+"28"],
+["法令",0,"低圧の屋内電路に使用する次のもののうち、特定電気用品の組合せとして、正しいものは。\nA：定格電圧100V、定格電流20Aの漏電遮断器\nB：定格電圧100V、定格消費電力25Wの換気扇\nC：定格電圧600V、導体の太さ（直径）2.0mmの3心ビニル絶縁ビニルシースケーブル\nD：内径16mmの合成樹脂製可とう電線管（PF管）",["A，B","A，C","B，D","C，D"],1,"漏電遮断器とビニル絶縁ビニルシースケーブルは特定電気用品（PSEマークがひし形）です。換気扇やPF管は特定電気用品ではありません。",S7+"29"],
+["法令",0,"一般用電気工作物に関する記述として、誤っているものは。ただし、発電設備は電圧600V以下とする。",["低圧で受電するものであっても、出力8kWの内燃力発電設備を同一構内に施設した場合は、一般用電気工作物とならない。","低圧で受電するものであっても、受電用電線路以外の電線路で構外にある電気工作物と電気的に接続されているものは、一般用電気工作物とならない。","低圧で受電するものであっても、火薬類を製造する事業場など、設置する場所によっては、一般用電気工作物とならない。","高圧で受電するものは、受電電力の容量、需要設備の業種にかかわらず、一般用電気工作物とならない。"],0,"内燃力発電設備は出力10kW未満であれば一般用電気工作物の範囲内です。8kWで「一般用電気工作物とならない」という記述は誤りです。",S7+"30"],
+["基礎理論・計算",1,"A、B 2本の同材質の銅線がある。Aは直径1.6mm、長さ20m、Bは直径3.2mm、長さ40mである。Aの抵抗はBの抵抗の何倍か。",["2","3","4","5"],0,"抵抗は長さに比例し直径の2乗に反比例します。A/B＝(20/1.6²)÷(40/3.2²)＝2倍です。長さの比と太さの比を分けて考えると間違えにくくなります。",S6+"2"],
+["配線設計",1,"単相2線式回路で、末端の負荷端子間の電圧が99Vのとき、電源側端子間の電圧［V］は。ただし、電線の抵抗は1線当たり区間ごとにr＝0.1Ωとし、途中の負荷に10A、末端の負荷に10Aが流れている。",["102","103","104","105"],3,"電源側の区間には合計20Aが流れるので往復の降下は2×20×0.1＝4V、末端側の区間は2×10×0.1＝2Vです。99＋4＋2＝105Vになります。",S6+"6"],
+["配線設計",1,"金属管による低圧屋内配線工事で、管内に断面積5.5mm²の600Vビニル絶縁電線（軟銅線）4本を収めて施設した場合、電線1本当たりの許容電流［A］は。ただし、周囲温度は30℃以下、電流減少係数は0.63とする。",["19","24","31","49"],2,"5.5mm²の基本許容電流49Aに電流減少係数0.63を掛けると、49×0.63≒31Aです。本数が増えるほど係数は小さくなります。",S6+"8"],
+["機器・材料・工具",0,"多数の金属管が集合する場所等で、通線を容易にするために用いられるものは。",["分電盤","プルボックス","フィクスチュアスタッド","スイッチボックス"],1,"プルボックスは、多数の金属管が集まる場所で電線の引き入れ（通線）を容易にするために設ける箱です。",S6+"11"],
+["機器・材料・工具",0,"600V架橋ポリエチレン絶縁ビニルシースケーブル（CV）の絶縁物の最高許容温度［℃］は。",["60","75","90","120"],2,"CVケーブルの絶縁物（架橋ポリエチレン）の最高許容温度は90℃です。ビニル絶縁（VVFなど）の60℃と区別して覚えましょう。",S6+"12"],
+["機器・材料・工具",0,"ノックアウトパンチャの用途で、適切なものは。",["金属製キャビネットに穴を開けるのに用いる。","太い電線を圧着接続する場合に用いる。","コンクリート壁に穴を開けるのに用いる。","太い電線管を曲げるのに用いる。"],0,"ノックアウトパンチャは、金属製キャビネットやボックスに電線管接続用の穴を開ける工具です。コンクリートの穴あけはホルソなどを使います。",S6+"13"],
+["機器・材料・工具",1,"低圧電路に使用する定格電流が20Aの配線用遮断器に25Aの電流が継続して流れたとき、この配線用遮断器が自動的に動作しなければならない時間［分］の限度（最大の時間）は。",["20","30","60","120"],2,"25Aは定格20Aの1.25倍です。定格電流30A以下の配線用遮断器は、定格の1.25倍の電流で60分以内に動作しなければなりません。",S6+"15"],
+["施工方法",0,"使用電圧100Vの屋内配線の施設場所における工事の種類で、不適切なものは。",["点検できない隠ぺい場所であって、乾燥した場所のライティングダクト工事","点検できない隠ぺい場所であって、湿気の多い場所の防湿装置を施した合成樹脂管工事（CD管を除く）","展開した場所であって、湿気の多い場所のケーブル工事","展開した場所であって、湿気の多い場所の防湿装置を施した金属管工事"],0,"ライティングダクト工事は、点検できない隠ぺい場所には施設できません。他の3つは条件付きで施設可能です。",S6+"20"],
+["施工方法",0,"D種接地工事を省略できないものは。ただし、電路には定格感度電流15mA、動作時間0.1秒以下の電流動作型の漏電遮断器が取り付けられているものとする。",["乾燥した場所に施設する三相200V（対地電圧200V）動力配線の電線を収めた長さ3mの金属管","水気のある場所のコンクリートの床に施設する三相200V（対地電圧200V）誘導電動機の鉄台","乾燥した木製の床の上で取り扱うように施設する三相200V（対地電圧200V）空気圧縮機の金属製外箱部分","乾燥した場所に施設する単相3線式100/200V（対地電圧100V）配線の電線を収めた長さ7mの金属管"],1,"水気のある場所のコンクリート床に施設した電動機の鉄台は、感電のおそれが大きくD種接地を省略できません。乾燥した場所の短い金属管などは省略条件に当てはまります。",S6+"22"],
+["検査・測定",0,"絶縁抵抗計（電池内蔵）に関する記述として、誤っているものは。",["絶縁抵抗計には、ディジタル形と指針形（アナログ形）がある。","絶縁抵抗測定の前には、絶縁抵抗計の電池が有効であることを確認する。","絶縁抵抗計の定格測定電圧（出力電圧）は、交流電圧である。","電子機器が接続された回路の絶縁測定を行う場合は、機器等を損傷させない適正な定格測定電圧を選定する。"],2,"絶縁抵抗計の出力は直流電圧です。「交流電圧である」という記述が誤りです。",S6+"25"],
+["検査・測定",0,"次の空欄(A)、(B)及び(C)に当てはまる組合せとして、正しいものは。\n「使用電圧が300Vを超える低圧の電路の電線相互間及び電路と大地との間の絶縁抵抗は、区切ることのできる電路ごとに(A)［MΩ］以上でなければならない。また、当該電路に施設する機械器具の金属製の台及び外箱には(B)接地工事を施し、接地抵抗値は(C)［Ω］以下に施設することが必要である。ただし、当該電路に施設された地絡遮断装置の動作時間は0.5秒を超えるものとする。」",["(A)0.4　(B)C種　(C)10","(A)0.4　(B)C種　(C)500","(A)0.2　(B)D種　(C)100","(A)0.4　(B)D種　(C)500"],0,"300Vを超える低圧電路の絶縁抵抗は0.4MΩ以上、機械器具の金属製外箱等にはC種接地工事（接地抵抗10Ω以下）が必要です。地絡遮断装置の動作時間が0.5秒以内の場合は500Ω以下まで緩和されますが、この問では0.5秒を超える条件です。",S6+"26"],
+["法令",0,"「電気工事士法」において、一般用電気工作物に係る工事の作業でa、bともに電気工事士でなければ従事できないものは。",["a：配電盤を造営材に取り付ける。　b：電線管を曲げる。","a：地中電線用の管を設置する。　b：定格電圧200Vの電力量計を取り付ける。","a：電線を支持する柱を設置する。　b：電線管に電線を収める。","a：接地極を地面に埋設する。　b：定格電圧125Vの差込み接続器にコードを接続する。"],0,"配電盤の取付けと電線管を曲げる作業は、どちらも電気工事士でなければ従事できません。地中電線用の管の設置、柱の設置、接地極の埋設などは「軽微な工事」として資格なしでもできます。",S6+"28"],
+["法令",0,"「電気設備に関する技術基準を定める省令」で定められている交流の電圧区分で、正しいものは。",["低圧は600V以下、高圧は600Vを超え10000V以下","低圧は600V以下、高圧は600Vを超え7000V以下","低圧は750V以下、高圧は750Vを超え10000V以下","低圧は750V以下、高圧は750Vを超え7000V以下"],1,"交流では低圧は600V以下、高圧は600Vを超え7000V以下、7000Vを超えると特別高圧です。750Vは直流の低圧の上限なので混同に注意しましょう。",S6+"30"]
+];
+let deck=[],idx=0,score=0,answered=false;
+/* 忘却曲線（Leitner式）: 正解で箱が上がり間隔が延びる。不正解で箱1に戻る */
+const INTERVALS=[1,3,7,14,30];
+let srs={};
+try{srs=JSON.parse(localStorage.getItem("denkikoji.srs.v1")||"{}");}catch(e){}
+function saveSrs(){try{localStorage.setItem("denkikoji.srs.v1",JSON.stringify(srs));}catch(e){}}
+function dueCount(){const now=Date.now();return Q.filter((q,i)=>srs[i]&&srs[i].due<=now).length;}
+function updateReviewBtn(){document.getElementById("reviewBtn").textContent="🔁 復習（"+dueCount()+"問）";}
+function record(qi,ok){
+const cur=srs[qi]||{box:-1,due:0};
+cur.box=ok?Math.min(INTERVALS.length-1,cur.box+1):0;
+cur.due=Date.now()+INTERVALS[cur.box]*86400000;
+srs[qi]=cur;saveSrs();updateReviewBtn();
+}
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function start(n,reviewOnly){
+const cat=$("cat").value;
+const now=Date.now();
+let pool=Q.map((q,i)=>({q,i})).filter(x=>(!cat||x.q[0]===cat)&&(!reviewOnly||(srs[x.i]&&srs[x.i].due<=now)));
+if(reviewOnly&&pool.length===0){
+$("result").style.display="block";$("quiz").style.display="none";
+$("result").innerHTML="<div style='font-size:17px;font-weight:bold'>今は復習する問題がありません🎉</div><div style='margin-top:8px;color:#3d5064'>忘却曲線に沿って、解いた問題は1日→3日→7日→14日→30日後に復習に出てきます。</div>";
+return;
+}
+deck=shuffle(pool).slice(0,Math.min(n,pool.length));
+idx=0;score=0;
+$("result").style.display="none";$("quiz").style.display="block";
+show();
+}
+function show(){
+answered=false;
+const q=deck[idx].q;
+$("qcat").textContent=q[0];
+$("qcalc").style.display=q[1]?"":"none";
+$("qnum").textContent=(idx+1)+" / "+deck.length;
+$("q").textContent=q[2];
+$("explain").style.display="none";
+$("source").textContent=q[6]+"（電気技術者試験センター）";
+$("nextBtn").style.display="none";
+$("score").textContent="現在のスコア: "+score+" / "+idx+"問正解";
+const order=shuffle([0,1,2,3]);
+$("choices").innerHTML="";
+order.forEach((oi,pos)=>{
+const b=document.createElement("button");
+b.className="choice";
+b.textContent="アイウエ"[pos]+"　"+q[3][oi];
+b.onclick=()=>{
+if(answered)return;answered=true;
+const ok=oi===q[4];
+if(ok)score++;
+record(deck[idx].i,ok);
+[...$("choices").children].forEach((c,i)=>{
+c.disabled=true;
+if(order[i]===q[4])c.classList.add("correct");
+else if(i===pos)c.classList.add("wrong");
+});
+$("explain").style.display="block";
+$("explain").textContent=(ok?"⭕ 正解！":"❌ 不正解")+"\n"+q[5];
+$("nextBtn").style.display="";
+$("nextBtn").textContent=idx+1<deck.length?"次へ →":"結果を見る";
+};
+$("choices").appendChild(b);
+});
+}
+$("nextBtn").onclick=()=>{
+idx++;
+if(idx<deck.length)show();
+else{
+$("quiz").style.display="none";
+const r=$("result");r.style.display="block";
+const pct=Math.round(score/deck.length*100);
+r.innerHTML="<div style='font-size:20px;font-weight:bold'>結果: "+score+" / "+deck.length+"問正解（"+pct+"%）</div>"+
+"<div style='margin-top:8px;color:#3d5064'>"+(pct>=60?"合格ライン（60%）超え。この調子！":"合格ラインは60%。解説を読み直して、復習で解き直そう。")+"</div>";
+$("score").textContent="";
+}
+};
+$("startBtn").onclick=()=>start(+$("count").value);
+$("oneBtn").onclick=()=>start(1);
+$("reviewBtn").onclick=()=>start(20,true);
+updateReviewBtn();
+/* calculator */
+let expr="";
+const keys=["C","(",")","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","⌫","="];
+keys.forEach(k=>{
+const b=document.createElement("button");
+b.textContent=k;
+b.setAttribute("aria-label","電卓キー "+k);
+if("÷×−+()".includes(k))b.className="op";
+if(k==="=")b.className="eq";
+b.onclick=()=>{
+if(k==="C")expr="";
+else if(k==="⌫")expr=expr.slice(0,-1);
+else if(k==="="){
+try{
+const js=expr.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
+if(!/^[0-9+\-*/.()]+$/.test(js))throw 0;
+const v=Function('"use strict";return('+js+')')();
+expr=String(Math.round(v*1e10)/1e10);
+}catch(e){expr="Error";}
+}
+else expr=(expr==="Error"?"":expr)+k;
+$("calcDisp").textContent=expr||"0";
+};
+$("calcKeys").appendChild(b);
+});
+$("calcBtn").onclick=()=>{
+const c=$("calc");
+const open=c.style.display!=="block";
+c.style.display=open?"block":"none";
+$("calcBtn").setAttribute("aria-expanded",String(open));
+};
+</script>
+</body>
+</html>
