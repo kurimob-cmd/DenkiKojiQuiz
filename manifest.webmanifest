@@ -1,0 +1,18 @@
+{
+  "name": "第二種電気工事士 過去問クイズ",
+  "short_name": "電気工事士",
+  "lang": "ja",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fdf1ec",
+  "theme_color": "#b84a2e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
